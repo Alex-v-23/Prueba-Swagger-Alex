@@ -25,6 +25,40 @@
           }
         }
       },
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "Actualiza un anuncio existente si esta activo o desactivado",
+        "operationId" : "put-api-announcementBar",
+        "parameters" : [ {
+          "name" : "autorization",
+          "in" : "header",
+          "description" : "token",
+          "required" : false,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnnouncementBar"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      },
       "post" : {
         "tags" : [ ],
         "summary" : "Your POST endpoint",
@@ -45,9 +79,13 @@
           "content" : {
             "application/json" : {
               "schema" : {
+                "required" : [ "imageUrl", "text" ],
                 "type" : "object",
                 "properties" : {
-                  "" : {
+                  "text" : {
+                    "type" : "string"
+                  },
+                  "imageUrl" : {
                     "type" : "string"
                   }
                 }
@@ -56,7 +94,1088 @@
             }
           }
         },
-        "responses" : { }
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Elimina un anuncio por id",
+        "operationId" : "delete-api-announcementBar",
+        "parameters" : [ {
+          "name" : "authorization",
+          "in" : "header",
+          "description" : "token",
+          "required" : false,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/auth" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "solicita un codigo de verificacion por correo para registrar",
+        "operationId" : "post-api-auth-request-registration-code",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "email" ],
+                "type" : "object",
+                "properties" : {
+                  "email" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/auth/register" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : ", registra al usuarioverifica el codig",
+        "operationId" : "post-api-auth-register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "email" : {
+                    "type" : "string"
+                  },
+                  "code" : {
+                    "type" : "string"
+                  },
+                  "password" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/auth/login" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Autentifica las credenciales y devuelve el token",
+        "operationId" : "post-api-auth-login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "email", "password" ],
+                "type" : "object",
+                "properties" : {
+                  "email" : {
+                    "type" : "string"
+                  },
+                  "password" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/reset-password" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Valida el codigo de recuperacion de contraseña y valida la nueva contraseña",
+        "operationId" : "post-api-reset-password",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "email" : {
+                    "type" : "string"
+                  },
+                  "code" : {
+                    "type" : "string"
+                  },
+                  "newpassword" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/auth/me" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "obtiene el perfil del usuario autenticado y obtiene su perfil",
+        "operationId" : "post-api-auth-me",
+        "parameters" : [ {
+          "name" : "Authentication",
+          "in" : "header",
+          "description" : "token",
+          "required" : false,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/banner" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Obtiene todos los banner ordenador por ordenes y fecha de creacion",
+        "operationId" : "get-api-banner",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "Actualiza los datos del banner existente",
+        "operationId" : "put-api-banner",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "description" : "id del banner",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Banner"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Crea nuevos campos validando sus campos sea video imagen o asi",
+        "operationId" : "post-api-banner",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Banner"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Elimina banner por id",
+        "operationId" : "delete-api-banner",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "description" : "Id del banner",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/banner/reorder" : {
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "re ordena multiples banner",
+        "operationId" : "put-api-banner-reorder",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "id" ],
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/barcode" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Genera un codigo de barra unico en el sistema",
+        "operationId" : "post-api-barcode",
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          }
+        }
+      }
+    },
+    "/api/cart" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Obtiene el carrito del usuario registrado",
+        "operationId" : "get-api-cart",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "query",
+          "description" : "id del usuario registrado",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sesionId",
+          "in" : "query",
+          "description" : "Id de la orden o inicio de sesion",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "Actualiza la cantidad de producto en especifico",
+        "operationId" : "put-api-cart",
+        "parameters" : [ {
+          "name" : "itemId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "userId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sessionId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "quantity" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Agrega productos al carrito",
+        "operationId" : "post-api-cart",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Cart"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Elimina un producto en especifico del carrito",
+        "operationId" : "delete-api-cart",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sessionId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/cart/clear" : {
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Limpia los itemps del carrito por completo",
+        "operationId" : "delete-api-cart-clear",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sessionId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/categories" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Obtiene la lista de todas las categorias",
+        "operationId" : "get-api-categories",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Crea una nueva categoria y las genera",
+        "operationId" : "post-api-categories",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "name" : {
+                    "type" : "string"
+                  },
+                  "description" : {
+                    "type" : "string"
+                  },
+                  "icon" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/categories/id" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Obtiene los detalles de la categoria por id",
+        "operationId" : "get-api-categories-id",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
+    "/api/categories/slug" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Obtiene el detalle de una categoria por su slug",
+        "operationId" : "get-api-categories-slug",
+        "parameters" : [ {
+          "name" : "slug",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "actualiza datos de categoria si actualiza nombre y el slug lo genera",
+        "operationId" : "put-api-categories-slug",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Category"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Agrega una categoria dementro de un array de una categoria existente",
+        "operationId" : "post-api-categories-slug",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "name" : {
+                    "type" : "string"
+                  },
+                  "items" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Elimina una categoria por su id",
+        "operationId" : "delete-api-categories-slug",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
+    "/api/categories/id/subcategoria" : {
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "Actualiza los nombre de una subcategoria",
+        "operationId" : "put-api-categories-id-subcategoria",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "subcategoryId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "name" : {
+                    "type" : "string"
+                  },
+                  "items" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
+    "/api/clousureDate" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Esta obtiene la lista de todas las fechas de cierre o horarios especiales",
+        "operationId" : "get-api-clousureDate",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ ],
+        "summary" : "Your PUT endpoint",
+        "description" : "Actualiza configuracion de horarios especiales para una fecha regostrada",
+        "operationId" : "put-api-clousureDate",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ClosureDate"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Registra nueva fechas de cierre o horas especiales",
+        "operationId" : "post-api-clousureDate",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ClosureDate"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Elimina una fecha de registro de fecha de cierre por id",
+        "operationId" : "delete-api-clousureDate",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/excel" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "genera una lista de excel con la lista de productos ordenados",
+        "operationId" : "get-api-excel",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/excel/file" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Descarga un archivo excel estatito almacenado en el servidor",
+        "operationId" : "get-api-excel-file",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "headers" : {
+              "inventario.openxmlform" : {
+                "style" : "simple",
+                "explode" : false,
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "importa masivamente productos desde un archivo excel",
+        "operationId" : "post-api-excel-file",
+        "parameters" : [ {
+          "name" : "useFixed",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Counter"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
+    "/api/fonts" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "Obtiene un listado de fuentes personalizadas",
+        "operationId" : "get-api-fonts",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "Permite subir un documento de fuente tipografica",
+        "operationId" : "post-api-fonts",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string"
+                  },
+                  "name" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "400" : {
+            "description" : "Bad Request"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ ],
+        "summary" : "Your DELETE endpoint",
+        "description" : "Elimina la fuente por su id",
+        "operationId" : "delete-api-fonts",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "ObjectId",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "404" : {
+            "description" : "Not Found"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
       }
     }
   },

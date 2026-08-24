@@ -1,0 +1,714 @@
+{
+  "openapi" : "3.0.0",
+  "info" : {
+    "title" : "Swagger",
+    "description" : "Esta es una documentacion para la api que se nos dio en la cuarta evaluacion de 20%",
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "https://virtserver.swaggerhub.com/alex67-323/Prueba-Swagger/1.0.0",
+    "description" : "SwaggerHub API Auto Mocking"
+  } ],
+  "paths" : {
+    "/api/announcementBar" : {
+      "get" : {
+        "tags" : [ ],
+        "summary" : "Your GET endpoint",
+        "description" : "En este endpoint se obtiene la barra de anuncios activa",
+        "operationId" : "get-api-announcementBar",
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Internal Server Error"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ ],
+        "summary" : "Your POST endpoint",
+        "description" : "En este endpoint se crean los anuncios que quieres que esten activos si no por default estaran desactivados",
+        "operationId" : "post-api-announcementBar",
+        "parameters" : [ {
+          "name" : "active",
+          "in" : "header",
+          "description" : "Activo o desactivado",
+          "required" : false,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "" : {
+                    "type" : "string"
+                  }
+                }
+              },
+              "examples" : { }
+            }
+          }
+        },
+        "responses" : { }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "AnnouncementBar" : {
+        "title" : "AnnouncementBar",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "text" : {
+            "type" : "string"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "imagePublicId" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean",
+            "default" : true
+          },
+          "backgroundColor" : {
+            "type" : "string",
+            "default" : "#DC2626"
+          },
+          "textColor" : {
+            "type" : "string",
+            "default" : "#FFFFFF"
+          },
+          "animation" : {
+            "type" : "string",
+            "default" : "none"
+          },
+          "decoration" : {
+            "type" : "string",
+            "default" : "none"
+          },
+          "height" : {
+            "type" : "number",
+            "default" : 40
+          },
+          "fontSize" : {
+            "type" : "number",
+            "default" : 13
+          }
+        }
+      },
+      "AnnouncementImage" : {
+        "title" : "AnnouncementImage",
+        "required" : [ "public_id", "url" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "url" : {
+            "type" : "string"
+          },
+          "public_id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Banner" : {
+        "title" : "Banner",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string",
+            "default" : "image"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "images" : {
+            "type" : "string"
+          },
+          "videoUrl" : {
+            "type" : "string"
+          },
+          "videoDuration" : {
+            "type" : "number"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "link" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "order" : {
+            "type" : "number",
+            "default" : 0
+          }
+        }
+      },
+      "Cart" : {
+        "title" : "Cart",
+        "required" : [ "product" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "product" : {
+            "type" : "object"
+          },
+          "quantity" : {
+            "minimum" : 1,
+            "type" : "number",
+            "default" : 1
+          },
+          "size" : {
+            "type" : "string"
+          },
+          "color" : {
+            "type" : "string"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "user" : {
+            "type" : "object"
+          },
+          "sessionId" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : { }
+          },
+          "total" : {
+            "type" : "number",
+            "default" : 0
+          }
+        }
+      },
+      "Category" : {
+        "title" : "Category",
+        "required" : [ "name" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "subcategories" : {
+            "type" : "object",
+            "properties" : {
+              "name" : {
+                "type" : "string"
+              },
+              "slug" : {
+                "type" : "string"
+              },
+              "items" : {
+                "type" : "string"
+              }
+            }
+          },
+          "featured" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "order" : {
+            "type" : "number",
+            "default" : 0
+          },
+          "icon" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ClosureDate" : {
+        "title" : "ClosureDate",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "reason" : {
+            "type" : "string",
+            "default" : "' '"
+          },
+          "hasSpecialHours" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "specialHours:" : {
+            "type" : "object",
+            "properties" : {
+              "openTime" : {
+                "type" : "string"
+              },
+              "closeTime" : {
+                "type" : "string"
+              }
+            }
+          }
+        }
+      },
+      "Counter" : {
+        "title" : "Counter",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "number",
+            "default" : 0
+          }
+        }
+      },
+      "CustomFont" : {
+        "title" : "CustomFont",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "url" : {
+            "type" : "string"
+          },
+          "public_id" : {
+            "type" : "string"
+          },
+          "format" : {
+            "type" : "string"
+          },
+          "originalName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Notification" : {
+        "title" : "Notification",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "metadata" : {
+            "type" : "object"
+          },
+          "isRead" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "Order" : {
+        "title" : "Order",
+        "required" : [ "idCart" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "orderNumber" : {
+            "type" : "string"
+          },
+          "customer" : {
+            "type" : "object",
+            "properties" : {
+              "fullName" : {
+                "type" : "string"
+              },
+              "email" : {
+                "type" : "string"
+              },
+              "phone" : {
+                "type" : "string"
+              },
+              "address" : {
+                "type" : "string"
+              },
+              "reference" : {
+                "type" : "string"
+              },
+              "additionalInstructions" : {
+                "type" : "string"
+              },
+              "location" : {
+                "type" : "object",
+                "properties" : {
+                  "lat" : {
+                    "type" : "number"
+                  },
+                  "lng" : {
+                    "type" : "number"
+                  },
+                  "geocodedAddress" : {
+                    "type" : "string"
+                  },
+                  "mapScreenshot" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          },
+          "idCart" : {
+            "type" : "object"
+          },
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "product" : {
+                "type" : "object"
+              },
+              "quantity" : {
+                "minimum" : 1,
+                "type" : "number"
+              },
+              "price" : {
+                "type" : "number"
+              },
+              "size" : {
+                "type" : "string"
+              },
+              "color" : {
+                "type" : "string"
+              }
+            }
+          },
+          "subtotal" : {
+            "type" : "number"
+          },
+          "shippingCost" : {
+            "type" : "number",
+            "default" : 0
+          },
+          "total" : {
+            "type" : "number"
+          },
+          "status" : {
+            "type" : "string",
+            "default" : "pending"
+          },
+          "user" : {
+            "type" : "object"
+          },
+          "deliveryMethod" : {
+            "type" : "string",
+            "default" : "delivery"
+          },
+          "pickupDetails" : {
+            "type" : "object",
+            "properties" : {
+              "date" : {
+                "type" : "string"
+              },
+              "time" : {
+                "type" : "string"
+              }
+            }
+          }
+        }
+      },
+      "Product" : {
+        "title" : "Product",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "price" : {
+            "minimum" : 0,
+            "type" : "number"
+          },
+          "originalPrice" : {
+            "minimum" : 0,
+            "type" : "number"
+          },
+          "images" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "object"
+          },
+          "categorySlug" : {
+            "type" : "string"
+          },
+          "subcategory" : {
+            "type" : "string"
+          },
+          "sizes" : {
+            "type" : "string"
+          },
+          "colors" : {
+            "type" : "string"
+          },
+          "stock" : {
+            "minimum" : 0,
+            "type" : "number",
+            "default" : 0
+          },
+          "hasVariants" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "variants" : {
+            "type" : "object",
+            "properties" : {
+              "size" : {
+                "type" : "string"
+              },
+              "color" : {
+                "type" : "string"
+              },
+              "stock" : {
+                "minimum" : 0,
+                "type" : "number",
+                "default" : 0
+              },
+              "images" : {
+                "type" : "string"
+              },
+              "sku" : {
+                "type" : "string"
+              },
+              "stockZeroAt" : {
+                "type" : "string",
+                "format" : "date"
+              }
+            }
+          },
+          "brand" : {
+            "type" : "string"
+          },
+          "rating" : {
+            "maximum" : 5,
+            "minimum" : 0,
+            "type" : "number",
+            "default" : 0
+          },
+          "proveedor" : {
+            "type" : "string"
+          },
+          "importe" : {
+            "minimum" : 0,
+            "type" : "number"
+          },
+          "taxes" : {
+            "minimum" : 0,
+            "type" : "number",
+            "default" : 0
+          },
+          "impuestosImportacion" : {
+            "minimum" : 0,
+            "type" : "number",
+            "default" : 0
+          },
+          "flete" : {
+            "minimum" : 0,
+            "type" : "number",
+            "default" : 0
+          },
+          "costo" : {
+            "minimum" : 0,
+            "type" : "number"
+          },
+          "paraTienda" : {
+            "type" : "boolean",
+            "default" : true
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "barcode" : {
+            "type" : "string"
+          },
+          "stockZeroAt" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "Settings" : {
+        "title" : "Settings",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "key" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      },
+      "StoreHours" : {
+        "title" : "StoreHours",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "day" : {
+            "maximum" : 6,
+            "minimum" : 0,
+            "type" : "number"
+          },
+          "openTime" : {
+            "type" : "string",
+            "default" : "07:00"
+          },
+          "closeTime" : {
+            "type" : "string",
+            "default" : "19:00"
+          },
+          "closed" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        }
+      },
+      "User" : {
+        "title" : "User",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "email" : {
+            "pattern" : "/^\\S+@\\S+\\.\\S+$/",
+            "type" : "string"
+          },
+          "firstName" : {
+            "type" : "string"
+          },
+          "lastName" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "password" : {
+            "minLength" : 6,
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "default" : "user"
+          },
+          "gender" : {
+            "type" : "string",
+            "default" : "prefiero no decirlo"
+          },
+          "birthDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "wishlist" : {
+            "type" : "object"
+          },
+          "isVerified" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "acceptedTerms" : {
+            "type" : "boolean",
+            "default" : false
+          },
+          "verificationCode" : {
+            "type" : "string"
+          },
+          "verificationCodeExpires" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }
+      },
+      "VerificationCode" : {
+        "title" : "VerificationCode",
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "used" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        }
+      }
+    }
+  }
+}
